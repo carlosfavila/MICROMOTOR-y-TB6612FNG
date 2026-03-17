@@ -1,0 +1,7 @@
+# Permite acceso a los chips GPIO (gpiochip0-3) para usuarios en el grupo gpio
+# Instalación: sudo cp 99-gpio.rules /etc/udev/rules.d/
+# Luego: sudo udevadm control --reload-rules && sudo udevadm trigger
+# Añadir tu usuario al grupo: sudo usermod -aG gpio $USER
+# Cerrar sesión y volver a entrar (o reiniciar) para que el grupo tenga efecto.
+
+SUBSYSTEM=="gpio", KERNEL=="gpiochip[0-3]", MODE="0660", GROUP="gpio"
